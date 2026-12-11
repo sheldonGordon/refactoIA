@@ -1,0 +1,40 @@
+ORDER TR001 advisor=A042
+CONFIRMATION TR001
+Client Demonstration
+12 rue de la Banque 75002 Paris
+Amount=9400.0;Fee=48.285000000000004;Tax=18.8
+Advisor=A042;Commission=11.105550000000001
+Score=85;Risk=LOW
+ORDER TR002 advisor=A042
+CONFIRMATION TR002
+Client Demonstration
+12 rue de la Banque 75002 Paris
+Amount=10000.0;Fee=19.5;Tax=0.0
+Advisor=A042;Commission=4.485
+Score=85;Risk=LOW
+ORDER TR003 advisor=A042
+WARNING mandate review required
+CONFIRMATION TR003
+Client Demonstration
+12 rue de la Banque 75002 Paris
+Amount=10000.0;Fee=63.7;Tax=0.0
+Advisor=A042;Commission=14.651000000000002
+Score=85;Risk=MEDIUM
+ORDER TR004 advisor=A042
+REJECTED TR004: Insufficient cash
+REPORT PF10024
+MONTHLY STATEMENT 5/2016
+Client Demonstration - PF10024
+12 rue de la Banque 75002 Paris
+EQUITY;Value=9400.0 EUR
+BOND;Value=10000.0 EUR
+FUND;Value=10000.0 EUR
+Order=TR001;EQUITY;9400.0;48.285000000000004;18.8
+Order=TR002;BOND;10000.0;19.5;0.0
+Order=TR003;FUND;10000.0;63.7;0.0
+Assets=29849.715;Cash=449.7150000000009
+Fees=131.485;Commission=30.241550000000004
+Risk=43.81951385465489 MEDIUM
+Indicative custody fee=4.777500000000001
+
+END OF BATCH accepted=3 rejected=1

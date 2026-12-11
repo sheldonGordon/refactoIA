@@ -1,9 +1,7 @@
 # Legacy Finance - demo de refactoring en 10 minutes
 
-Support volontairement legacy, limite a trois classes metier : `Customer`,
-`Portfolio` et `TradeProcessor`, plus `Main`. Java 21, sans dependance applicative,
-Stream API, Optional, record ni design pattern. Les donnees et baremes sont
-fictifs ; ce code n'est pas destine a la production.
+Support de demonstration en Java 21, sans dependance applicative. Les donnees et
+baremes sont fictifs ; ce code n'est pas destine a la production.
 
 ## Execution
 
@@ -31,20 +29,16 @@ sont conservees a leur valeur d'achat, sans cours de marche ni ventes.
 Le releve mensuel est un instantane cumulatif de la session : la periode
 est un titre, pas un filtre. Les frais de garde sont indicatifs, non debites.
 
-## Fil conducteur de la demonstration
+## Organisation
 
-| Temps | Sujet |
-| --- | --- |
-| 0-2 min | Executer Main et reperer la longue methode processTrade |
-| 2-5 min | Extract Method sur les frais, puis isoler calcul et effets de bord |
-| 5-7 min | Reperer les copies du risque et des reductions, envisager Extract Class |
-| 7-9 min | Introduce Parameter Object sur l'adresse et Value Object sur les montants |
-| 9-10 min | Evoquer enum produit et remplacement du switch par une Strategy |
+`TradeProcessor` conserve les points d'entree publics pour les ordres et les
+releves. Le score client et les frais d'ordre sont calcules respectivement par
+`CustomerScoreCalculator` et `TradeChargeCalculator`. `MonthlyReportGenerator`
+produit le releve ; `ProductType`, `RiskCalculator` et `DiscountCalculator`
+regroupent les baremes et calculs partages.
 
-Le code initial reste sans refactoring : champs publics, listes paralleles
-type/montant, double financiers, strings/nombres magiques, if/else imbriques,
-longue liste de parametres, Feature Envy, logs System.out.println et rapports
-par concatenation. TradeProcessor melange validation, scoring, calculs,
-mise a jour du portefeuille, journal et rapport, violant SRP et Open Closed.
-Le calcul et la classification du risque sont volontairement dupliques
-entre le traitement et le rapport, ainsi que la reduction VIP/PREMIUM.
+Les contrats existants restent en place, notamment les champs publics et les
+listes paralleles de types et montants dans `Portfolio`. Les montants utilisent
+encore des `double` et le rapport est construit par concatenation.
+
+Les tests de caracterisation utilisent JUnit 4 et s'executent avec `mvn test`.
