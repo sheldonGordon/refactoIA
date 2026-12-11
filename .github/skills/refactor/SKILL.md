@@ -12,6 +12,10 @@ Adapté de [refactor](https://github.com/github/awesome-copilot/tree/main/skills
 
 Améliorer la structure et la lisibilité du code sans modifier son comportement observable. Le refactoring est une évolution progressive, pas une révolution. Utiliser ce skill pour améliorer le code existant, non pour le réécrire entièrement.
 
+Le refactoring peut aussi se pratiquer au quotidien, avant une évolution pour la faciliter ou après pour améliorer la clarté du code. Un plan formel n'est pas systématiquement nécessaire pour une modification ciblée ; distinguer le refactoring de l'évolution fonctionnelle.
+
+Les techniques citées sont indicatives et non exhaustives ; consulter si nécessaire le [catalogue de refactorings de Martin Fowler](https://refactoring.com/catalog/).
+
 ## Quand l’utiliser
 
 - Le code est difficile à comprendre ou à maintenir.
@@ -24,11 +28,13 @@ Améliorer la structure et la lisibilité du code sans modifier son comportement
 
 ### Règles essentielles
 
-1. **Préserver le comportement** : modifier la façon dont le code fonctionne en interne, pas ses résultats ni ses effets observables.
-2. **Procéder par petites étapes** : faire des changements limités et vérifier après chacun.
+1. **Préserver le comportement des appelants** : modifier la structure interne sans changer les résultats, exceptions, effets de bord, ordre des opérations ou autres comportements observables. Préserver les contrats exposés, notamment signatures, constructeurs, champs publics et leur mutabilité, ainsi que la compatibilité source et binaire lorsqu'elle est pertinente. Prendre aussi en compte les appelants externes possibles ; signaler ce qui ne peut pas être vérifié.
+2. **Procéder par petites étapes** : partir d'un état de référence testé, effectuer de petites transformations et vérifier après chacune que le logiciel reste fonctionnel et que son comportement est préservé.
 3. **Utiliser le contrôle de version** : travailler à partir d’un état connu et conserver des étapes sûres ; créer des commits ou une branche uniquement à la demande de l’utilisateur.
 4. **S’appuyer sur les tests** : avant de modifier un comportement non couvert, ajouter des tests de caractérisation lorsque c’est possible.
 5. **Faire une chose à la fois** : ne pas mélanger le refactoring avec des changements de fonctionnalité.
+
+Un changement de contrat public ou de comportement des appelants n'est pas un refactoring préservant le comportement. S'il paraît nécessaire, le présenter séparément avec ses impacts et des solutions compatibles, puis obtenir un accord explicite avant de l'effectuer. Une simple demande de refactoring ne vaut pas autorisation de rupture.
 
 ### Quand ne pas refactorer
 
@@ -61,7 +67,7 @@ Séparer les responsabilités cohérentes dans des classes adaptées, sans multi
 
 ### 4. Liste de paramètres trop longue
 
-Regrouper les paramètres liés dans un objet dédié ; envisager un constructeur progressif pour les constructions complexes. Conserver la compatibilité des appelants lorsque nécessaire.
+Regrouper les paramètres liés dans un objet dédié ; envisager un constructeur progressif pour les constructions complexes. Préserver les signatures existantes pour les appelants, par exemple par délégation.
 
 ### 5. Méthode trop dépendante d’un autre objet
 
