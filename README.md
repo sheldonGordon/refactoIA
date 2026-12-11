@@ -1,13 +1,13 @@
 # Legacy Finance - demo de refactoring en 10 minutes
 
 Support volontairement legacy, limite a trois classes metier : `Customer`,
-`Portfolio` et `TradeProcessor`, plus `Main`. Java 8, sans dependance applicative,
+`Portfolio` et `TradeProcessor`, plus `Main`. Java 21, sans dependance applicative,
 Stream API, Optional, record ni design pattern. Les donnees et baremes sont
 fictifs ; ce code n'est pas destine a la production.
 
 ## Execution
 
-Avec un JDK 8 et Maven :
+Avec un JDK 21 et Maven :
 
 ```text
 mvn clean package
@@ -17,7 +17,7 @@ java -jar target/legacy-finance-1.0-SNAPSHOT.jar
 Sans Maven (creer `target/classes` au prealable) :
 
 ```text
-javac -source 1.8 -target 1.8 -d target/classes src/main/java/demo/inetum/*.java
+javac --release 21 -d target/classes src/main/java/demo/inetum/*.java
 java -cp target/classes demo.inetum.Main
 ```
 
